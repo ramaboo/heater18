@@ -2,11 +2,12 @@
 #include <stdint.h>
 
 #include "LedController.h"
+#include "SensorController.h"
 #include "Types.h"
 
 class App {
  public:
-  App(LedController* ledController);
+  App(LedController* ledController, SensorController* sensorController);
 
   void begin();
   void update();
@@ -15,4 +16,5 @@ class App {
   void processEvents();
 
   LedController* _ledController;
+  SensorController* _sensorController;
 };

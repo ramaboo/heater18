@@ -60,9 +60,12 @@ void SensorController::update() {
 void SensorController::printReading(SensorReading reading) {
   if (reading.isValid) {
     Serial.print(F("Temp: "));
-    Serial.println(reading.temperature);
+    Serial.print(reading.temperature);
+    Serial.println(F("°C"));
+
     Serial.print(F("Humidity: "));
-    Serial.println(reading.humidity);
+    Serial.print(reading.humidity);
+    Serial.println(F("%"));
   } else {
     Serial.println(F("Sensor: Read Error"));
   }

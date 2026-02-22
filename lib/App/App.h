@@ -4,6 +4,7 @@
 #include "LedController.h"
 #include "SensorController.h"
 #include "Types.h"
+#include "WebServerController.h"
 
 class App {
  public:
@@ -17,4 +18,5 @@ class App {
 
   LedController* _ledController;
   SensorController* _sensorController;
+  WebServerController* _webServerController;
 };

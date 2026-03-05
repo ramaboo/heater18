@@ -53,7 +53,7 @@ void SensorController::update() {
   if (currentTime - lastReadingTime >= delayMS) {
     lastReadingTime = currentTime;
     SensorReading reading = read();
-    printReading(reading);
+    // printReading(reading);
   }
 }
 

@@ -2,15 +2,15 @@
 
 #include <Arduino.h>
 #include <WebServer.h>
-#include <WiFi.h>
 
 #include "SensorController.h"
+#include "WiFiController.h"
 
 class WebServerController {
  public:
-  WebServerController(uint16_t port, SensorController* sensorController);
+  WebServerController(uint16_t port, SensorController* sensorController, WiFiController* wifiController);
 
-  void begin(const char* ssid, const char* password);
+  void begin();
   void update();
   void stop();
 
@@ -20,11 +20,10 @@ class WebServerController {
  private:
   void handleRoot();
   void handleSensorData();
+  void handlePostData();
   void handleNotFound();
-  void connectToWiFi(const char* ssid, const char* password);
-  String getWiFiStatusString(int status);
 
   WebServer _server;
   SensorController* _sensorController;
-  bool _wifiConnected;
+  WiFiController* _wifiController;
 };

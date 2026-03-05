@@ -3,22 +3,7 @@
 #include <freertos/queue.h>
 #include <stdint.h>
 
-enum class EventType : uint8_t {
-  None = 0,
-  BackwardPressed,
-  BackwardReleased,
-  ForwardPressed,
-  ForwardReleased,
-  StartStopPressed,
-  StartStopReleased,
-  EncoderPressed,
-  EncoderReleased,
-  EncoderTurnRight,
-  EncoderTurnLeft,
-  SwitchBackward,
-  SwitchForward,
-  SwitchOff,
-};
+enum class EventType : uint8_t { None = 0, OnPressed, OffPressed, OnReleased, OffReleased };
 
 struct Event {
   EventType type = EventType::None;
